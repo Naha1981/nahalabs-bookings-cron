@@ -1,0 +1,38 @@
+{
+  "result": {
+    "id": "82a46e3b-6082-4b46-92df-7ef953708381",
+    "number": 1,
+    "metadata": {
+      "created_on": "2026-11-13T08:52:41.987281Z",
+      "source": "wrangler",
+      "author_id": "0a8b2c11147916017ee20e420ee2a889",
+      "author_email": "naha.thabiso@gmail.com",
+      "has_preview": true
+    },
+    "annotations": {
+      "workers/triggered_by": "upload"
+    },
+    "resources": {
+      "script": {
+        "etag": "",
+        "handlers": null,
+        "last_deployed_from": ""
+      },
+      "script_runtime": {
+        "assets": {
+          "html_handling": "auto-trailing-slash",
+          "not_found_handling": "none",
+          "serve_directly": true,
+          "raw_run_worker_first": false,
+          "base_path": "/"
+        },
+        "compatibility_date": "2026-11-06",
+        "usage_model": "standard"
+      },
+      "bindings": []
+    }
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}
