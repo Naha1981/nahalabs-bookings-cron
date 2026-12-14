@@ -1,0 +1,32 @@
+name: reminder sweep
+
+# Cloudflare Pages Functions cannot run on a cron trigger, and this account is at
+# the Workers Free limit of 100 scripts, so the sweep is driven from here.
+# Runs every five minutes and calls the sweep endpoint on the Pages project.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: reminder-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call the reminder sweep
+        env:
+          REMINDER_KEY: ${{ secrets.REMINDER_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${REMINDER_KEY:-}" ]; then echo "REMINDER_KEY secret is not set"; exit 1; fi
+          body=$(curl -sS -m 30 -w '\n%{http_code}' "https://bookings.nahalabs.co.za/api/cron/reminders?key=${REMINDER_KEY}")
+          code=$(printf '%s' "$body" | tail -n1)
+          payload=$(printf '%s' "$body" | sed '$d')
+          echo "http_status=$code"
+          echo "response=$payload"
+          [ "$code" = "200" ] || exit 1
+          case "$payload" in *'"ok":true'*) ;; *) echo "sweep did not report ok"; exit 1;; esac
